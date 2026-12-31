@@ -1,0 +1,27 @@
+# 한 달에 한 번 새 버전을 확인한다. merge 는 사람이 한다.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]
+  # 작은 버전만 한 PR 로 묶는다. 큰 버전(예: 14 → 15)은 고칠 것이 많아 사람이 따로 정한다
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: chore
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
